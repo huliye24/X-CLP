@@ -1,0 +1,26 @@
+name: X-CLP Code Life Check
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  xclp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install X-CLP
+        run: pip install -e .
+      - name: Run X-CLP Gate
+        run: xclp gate examples/xclp.config.yaml --min-score 20
+      - name: Generate X-CLP Audit Report
+        run: xclp audit . --output xclp_audit_report.md
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xclp-audit-report
+          path: xclp_audit_report.md

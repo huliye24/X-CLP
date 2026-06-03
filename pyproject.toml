@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xclp"
+version = "0.1.0"
+description = "XuanZhen Code Life Protocol: a code vitality protocol and gate tool."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "XuanZhen" }]
+license = { text = "Apache-2.0" }
+dependencies = ["PyYAML>=6.0"]
+keywords = ["code-quality", "ai-engineering", "protocol", "github-action", "aep-nem"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance"
+]
+
+[project.scripts]
+xclp = "xclp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xclp*"]

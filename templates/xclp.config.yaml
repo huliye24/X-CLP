@@ -1,0 +1,18 @@
+project_name: your-project-name
+
+scores:
+  R_speed: 80
+  S_structure: 70
+  M_maintainability: 65
+  E_evolvability: 60
+
+notes:
+  - The code runs and can be delivered quickly.
+  - Some module boundaries still need improvement.
+  - Test coverage and logging should be strengthened.
+
+recommendations:
+  - Separate experimental scripts from core modules.
+  - Add a stable configuration layer.
+  - Add tests for critical workflows.
+  - Document the extension points.

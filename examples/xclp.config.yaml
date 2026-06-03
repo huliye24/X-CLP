@@ -1,0 +1,19 @@
+project_name: xclp-example-project
+
+scores:
+  R_speed: 82
+  S_structure: 74
+  M_maintainability: 68
+  E_evolvability: 61
+
+notes:
+  - Runtime workflow can execute end-to-end.
+  - Config layer exists but still needs stronger validation.
+  - Report generation is reusable.
+  - Preset system is useful but should be separated further from processing logic.
+
+recommendations:
+  - Separate preset processing, scoring, and reporting into clearer modules.
+  - Add config schema validation.
+  - Add regression tests for CLI workflows.
+  - Define stable extension points for future plugins.
